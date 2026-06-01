@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Настройка фраз — Голосовой веб-ассистент</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <nav class="top-nav">
+      <a class="nav-link" href="index.html">Ассистент</a>
+      <a class="nav-link active" href="settings.html">Настройка фраз</a>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Custom Phrases</p>
+        <h1>Настройка ключевых фраз</h1>
+        <p class="subtitle">
+          На этой странице можно добавить свои ключевые фразы и ответы ассистента. По умолчанию загружены фразы по тематике котельного оборудования.
+        </p>
+      </div>
+      <div class="status-card" aria-live="polite">
+        <div class="status-dot"></div>
+        <div>
+          <strong id="settingsStatus">Фразы готовы</strong>
+          <span>Изменения сохраняются в браузере</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="phrase-layout">
+      <article class="phrase-form-card">
+        <h2 id="formTitle">Добавить фразу</h2>
+        <p class="help-text">
+          Укажите одну или несколько ключевых фраз. Если пользователь произнесёт или введёт одну из них, ассистент ответит заданным текстом.
+        </p>
+        <form id="phraseForm" class="phrase-form">
+          <input id="phraseId" type="hidden" />
+          <label>
+            Ключевые фразы
+            <textarea id="phrasesInput" placeholder="Например:\nчто такое котел\nпринцип работы котла"></textarea>
+          </label>
+          <label>
+            Ответ ассистента
+            <textarea id="answerInput" placeholder="Введите ответ, который должен произнести ассистент"></textarea>
+          </label>
+          <div class="form-actions">
+            <button class="primary" type="submit">💾 Сохранить</button>
+            <button id="cancelEditBtn" type="button">Отменить</button>
+            <button id="resetDefaultsBtn" type="button">↺ Вернуть дефолтные</button>
+          </div>
+        </form>
+      </article>
+
+      <article class="phrase-list-card">
+        <div class="card-header">
+          <h2>Список фраз</h2>
+          <span id="phraseCount" class="badge">0 записей</span>
+        </div>
+        <div id="phraseList" class="phrase-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="phrase-settings.js"></script>
+</body>
+</html>

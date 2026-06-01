@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Голосовой веб-ассистент</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <nav class="top-nav">
+      <a class="nav-link active" href="index.html">Ассистент</a>
+      <a class="nav-link" href="settings.html">Настройка фраз</a>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Voice Assistant Web App</p>
+        <h1>Голосовой интерфейс и диалоговый агент</h1>
+        <p class="subtitle">
+          Веб-приложение распознаёт речь, классифицирует интенты, выполняет команды и отвечает голосом.
+          Дополнительно поддерживаются настраиваемые ключевые фразы и ответы по тематике котельного оборудования.
+        </p>
+      </div>
+      <div class="status-card" aria-live="polite">
+        <div id="statusDot" class="status-dot"></div>
+        <div>
+          <strong id="statusText">Готов к работе</strong>
+          <span id="statusHint">Нажмите микрофон или введите команду</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="assistant-panel">
+      <div class="avatar" id="avatar" aria-hidden="true">
+        <span>AI</span>
+      </div>
+
+      <div class="controls">
+        <button id="listenBtn" class="primary" type="button">🎙 Начать запись</button>
+        <button id="stopBtn" type="button">⏹ Остановить</button>
+        <button id="speakToggleBtn" type="button" aria-pressed="true">🔊 Озвучка включена</button>
+        <button id="clearBtn" type="button">🧹 Очистить чат</button>
+      </div>
+
+      <form id="textForm" class="text-form">
+        <input id="textInput" type="text" placeholder="Введите команду текстом, например: добавь задачу подготовить отчет" autocomplete="off" />
+        <button id="sendBtn" type="submit">Отправить</button>
+      </form>
+
+      <div class="settings">
+        <label>
+          Язык распознавания
+          <select id="languageSelect">
+            <option value="ru-RU">Русский</option>
+            <option value="en-US">English</option>
+          </select>
+        </label>
+        <label>
+          Голос ответа
+          <select id="voiceSelect"></select>
+        </label>
+        <label>
+          Скорость речи
+          <input id="rateInput" type="range" min="0.7" max="1.4" value="1" step="0.1" />
+        </label>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <article class="chat-card">
+        <div class="card-header">
+          <h2>Диалог</h2>
+          <span id="confidenceBadge" class="badge">Голосовой ввод: готов</span>
+        </div>
+        <div id="chat" class="chat" aria-live="polite"></div>
+      </article>
+
+      <aside class="side-card">
+        <h2>Доступные команды</h2>
+        <ul id="commandList" class="command-list"></ul>
+      </aside>
+
+      <aside class="side-card">
+        <h2>Задачи</h2>
+        <form id="todoForm" class="todo-form">
+          <input id="todoInput" type="text" placeholder="Новая задача" />
+          <button type="submit">+</button>
+        </form>
+        <ul id="todoList" class="todo-list"></ul>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <footer class="site-footer">
+  <p>Учебный проект</p>
+</footer>
+</body>
+</html>
